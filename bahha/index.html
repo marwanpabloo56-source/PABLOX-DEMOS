@@ -251,7 +251,7 @@ function render(){
   document.querySelectorAll('[data-item]').forEach(el => {
     const id = el.getAttribute('data-item');
     el.innerHTML = cart[id]
-      ? '<div class="qty"><button onclick="dec(\'' + id + '\')">−</button><span>' + cart[id] + '</span><button onclick="add(\'' + id + '\')">+</button></div>'
+      ? '<div class="qty"><button type="button" data-act="dec">−</button><span>' + cart[id] + '</span><button type="button" data-act="inc">+</button></div>'
       : '+';
     el.classList.toggle('on', !!cart[id]);
   });
