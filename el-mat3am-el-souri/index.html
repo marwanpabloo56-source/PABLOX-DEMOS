@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المطعم السوري — مأكولات شامية شبرا مصر | اطلب أونلاين</title>
+<meta name="description" content="المطعم السوري — مأكولات شامية في شبرا مصر. شوف المنيو والأسعار واطلب على واتساب.">
+<meta property="og:title" content="المطعم السوري — مأكولات شامية شبرا مصر">
+<meta property="og:description" content="مشاوي شامية وشاورما لحمة">
+<meta property="og:image" content="img/1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f7f1e8; --muted:#b6a99a; --bg:#14100c; --bg2:#1c1712; --line:rgba(247,241,232,.10);
+  --accent:#2e7d5b; --accent2:#7ecba1; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,sans-serif;line-height:1.6;
+  padding-bottom:96px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(20,16,12,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+.mono{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--accent),var(--accent2));color:#1a1208;font-weight:900;font-size:20px}
+.top h1{font-size:17px;margin:0;font-weight:800;letter-spacing:0}
+.top small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:-2px}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font-family:inherit;font-weight:800;font-size:15px;padding:12px 18px;border-radius:14px;
+  background:linear-gradient(150deg,var(--accent),var(--accent2));color:#181008;transition:transform .12s ease}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+
+/* hero */
+.hero{position:relative;margin:14px auto 0;border-radius:26px;overflow:hidden;isolation:isolate;background:#000}
+.hero img{width:100%;height:min(64vh,460px);object-fit:cover;opacity:.92}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,6,.15) 0%,rgba(12,9,6,.55) 45%,rgba(12,9,6,.94) 100%)}
+.hero-in{position:absolute;inset:auto 0 0 0;padding:22px 20px 24px;z-index:2}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;
+  background:rgba(247,241,232,.14);border:1px solid rgba(247,241,232,.18);margin-bottom:10px}
+.hero h2{font-size:clamp(26px,7vw,40px);margin:0 0 6px;font-weight:900;line-height:1.15}
+.hero p{margin:0;color:#e6dccd;font-size:15px;max-width:34ch}
+.hero-cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hero-cta .btn{flex:1 1 140px}
+
+/* chips */
+.cats{position:sticky;top:65px;z-index:30;background:linear-gradient(180deg,var(--bg) 70%,rgba(20,16,12,0));
+  padding:14px 0 10px;margin-top:6px}
+.cats-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+.cats-in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 15px;border-radius:999px;font-size:13.5px;font-weight:700;
+  background:var(--bg2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.on{background:var(--accent);border-color:transparent;color:#181008}
+
+/* menu */
+section.menu{padding:6px 0 10px}
+.sec{margin:22px 0 6px}
+.sec h3{font-size:19px;margin:0 0 4px;font-weight:800;display:flex;align-items:center;gap:10px}
+.sec h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec .note{color:var(--muted);font-size:13px;margin:0 0 8px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .txt{flex:1;min-width:0}
+.item .n{font-weight:800;font-size:15.5px}
+.item .d{color:var(--muted);font-size:13px;margin-top:2px}
+.item .p{font-weight:900;font-size:15px;white-space:nowrap;color:var(--accent);padding-top:2px}
+.add{width:34px;height:34px;flex:0 0 34px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--bg2);color:var(--ink);font-size:19px;font-weight:800;display:grid;place-items:center;cursor:pointer}
+.add:active{transform:scale(.94)}
+.add.on{background:var(--accent);color:#181008;border-color:transparent}
+.qty{display:flex;align-items:center;gap:6px;background:var(--accent);border-radius:11px;padding:2px;color:#181008;font-weight:900}
+.qty button{width:28px;height:28px;border:0;background:rgba(0,0,0,.12);border-radius:8px;color:#181008;font-size:17px;font-weight:900;cursor:pointer}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+.gal img{border-radius:var(--radius);height:150px;object-fit:cover;width:100%}
+.gal img:first-child{grid-column:1 / -1;height:210px}
+
+/* info */
+.info{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px;margin:22px 0}
+.info h4{margin:0 0 10px;font-size:17px;font-weight:800}
+.info .row{display:flex;gap:10px;padding:7px 0;color:var(--muted);font-size:14px}
+.info .row b{color:var(--ink);font-weight:700;min-width:64px}
+footer{color:#7d7166;font-size:12px;text-align:center;padding:26px 16px 10px;line-height:1.9}
+footer a{color:var(--accent);font-weight:700}
+
+/* cart bar */
+.cartbar{position:fixed;inset:auto 0 0 0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  transform:translateY(120%);transition:transform .22s ease;background:linear-gradient(0deg,var(--bg) 60%,rgba(20,16,12,0))}
+.cartbar.on{transform:translateY(0)}
+.cartbar .in{display:flex;align-items:center;gap:12px;background:linear-gradient(150deg,var(--accent),var(--accent2));
+  color:#181008;border-radius:18px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer}
+.cartbar b{font-weight:900;font-size:15px}
+.cartbar span{font-size:13px;font-weight:700;opacity:.8}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.sheet .box{position:absolute;inset:auto 0 0 0;background:var(--bg2);border-radius:24px 24px 0 0;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;
+  animation:up .24s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h4{margin:0 0 4px;font-size:19px;font-weight:900}
+.sheet .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.line .q{color:var(--muted);font-size:13px}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:17px;padding:14px 0 6px}
+.fields{display:grid;gap:10px;margin:8px 0 14px}
+.fields input,.fields textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;color:var(--ink);font-family:inherit;font-size:15px}
+.fields textarea{min-height:64px;resize:vertical}
+.sheet .btn{width:100%}
+.hint{color:#8a7d70;font-size:12px;text-align:center;margin-top:10px}
+@media(min-width:768px){
+  body{padding-bottom:40px}
+  .hero img{height:420px}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .gal img:first-child{grid-column:span 2;height:230px}
+  .gal img{height:230px}
+  .hero-in{padding:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <div class="mono">م</div>
+    <div><h1>المطعم السوري</h1><small>مأكولات شامية · شبرا مصر</small></div>
+    <div class="sp"></div>
+    <a class="btn" style="padding:10px 14px;font-size:13.5px" href="tel:+201013777775">اتصل بينا</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <img src="img/1.jpg" alt="المطعم السوري — مأكولات شامية">
+    <div class="hero-in">
+      <span class="pill">توصيل لحد باب البيت · شبرا مصر</span>
+      <h2>المطعم السوري</h2>
+      <p>مشاوي شامية وشاورما لحمة</p>
+      <div class="hero-cta">
+        <a class="btn" href="#menu">شوف المنيو والأسعار</a>
+        <a class="btn ghost" href="https://wa.me/201013777775?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A">اطلب على واتساب</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="cats"><div class="cats-in"><a class="chip on" data-target="sec1" href="#sec1">ساندويتشات</a><a class="chip" data-target="sec2" href="#sec2">أطباق شامية</a><a class="chip" data-target="sec3" href="#sec3">مقبلات</a><a class="chip" data-target="sec4" href="#sec4">حلويات</a></div></nav>
+
+<main class="wrap" id="menu"><div class="sec" id="sec1"><h3>ساندويتشات</h3><div class="item"><div class="txt"><div class="n">شاورما لحمة</div><div class="p" style="display:none"></div></div><div class="p">75 ج.م</div><button class="add" data-item="s1i1">+</button></div><div class="item"><div class="txt"><div class="n">شاورما فراخ</div><div class="p" style="display:none"></div></div><div class="p">60 ج.م</div><button class="add" data-item="s1i2">+</button></div><div class="item"><div class="txt"><div class="n">فلافل</div><div class="p" style="display:none"></div></div><div class="p">20 ج.م</div><button class="add" data-item="s1i3">+</button></div><div class="item"><div class="txt"><div class="n">سجق</div><div class="p" style="display:none"></div></div><div class="p">55 ج.م</div><button class="add" data-item="s1i4">+</button></div></div><div class="sec" id="sec2"><h3>أطباق شامية</h3><div class="item"><div class="txt"><div class="n">صحن شاورما</div><div class="d">شاورما مع عيش ومخلل وطحينة</div><div class="p" style="display:none"></div></div><div class="p">210 ج.م</div><button class="add" data-item="s2i1">+</button></div><div class="item"><div class="txt"><div class="n">مشكل شامي</div><div class="d">شاورما وكبة ومقبلات</div><div class="p" style="display:none"></div></div><div class="p">260 ج.م</div><button class="add" data-item="s2i2">+</button></div><div class="item"><div class="txt"><div class="n">فتة لحمة</div><div class="d">لحمة مسلوقة على خبز محمص ولبن</div><div class="p" style="display:none"></div></div><div class="p">190 ج.م</div><button class="add" data-item="s2i3">+</button></div><div class="item"><div class="txt"><div class="n">كبة مقلية</div><div class="d">٤ قطع</div><div class="p" style="display:none"></div></div><div class="p">90 ج.م</div><button class="add" data-item="s2i4">+</button></div></div><div class="sec" id="sec3"><h3>مقبلات</h3><div class="item"><div class="txt"><div class="n">حمص بالطحينة</div><div class="p" style="display:none"></div></div><div class="p">40 ج.م</div><button class="add" data-item="s3i1">+</button></div><div class="item"><div class="txt"><div class="n">متبل</div><div class="p" style="display:none"></div></div><div class="p">40 ج.م</div><button class="add" data-item="s3i2">+</button></div><div class="item"><div class="txt"><div class="n">تبولة</div><div class="p" style="display:none"></div></div><div class="p">35 ج.م</div><button class="add" data-item="s3i3">+</button></div><div class="item"><div class="txt"><div class="n">فتوش</div><div class="p" style="display:none"></div></div><div class="p">40 ج.م</div><button class="add" data-item="s3i4">+</button></div><div class="item"><div class="txt"><div class="n">مخلل</div><div class="p" style="display:none"></div></div><div class="p">15 ج.م</div><button class="add" data-item="s3i5">+</button></div></div><div class="sec" id="sec4"><h3>حلويات</h3><div class="item"><div class="txt"><div class="n">كنافة نابلسية</div><div class="p" style="display:none"></div></div><div class="p">60 ج.م</div><button class="add" data-item="s4i1">+</button></div><div class="item"><div class="txt"><div class="n">بقلاوة</div><div class="p" style="display:none"></div></div><div class="p">70 ج.م</div><button class="add" data-item="s4i2">+</button></div></div></main>
+
+<div class="wrap">
+  <div class="gal">
+    <img src="img/1.jpg" alt="المطعم السوري"><img src="img/2.jpg" alt="المطعم السوري"><img src="img/3.jpg" alt="المطعم السوري">
+  </div>
+
+  <div class="info">
+    <h4>عن المطعم السوري</h4>
+    <div class="row"><b>العنوان</b><span>شبرا مصر — اتصل بينا نوصفلك المكان</span></div>
+    <div class="row"><b>المواعيد</b><span>اتصل أو ابعت واتساب وأكد على المواعيد</span></div>
+    <div class="row"><b>الطلب</b><span>واتساب أو تليفون على 01013777775</span></div>
+    <div class="row"><b>التوصيل</b><span>متاح داخل شبرا مصر والمناطق القريبة</span></div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <a class="btn" href="https://wa.me/201013777775?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A" style="flex:1">اطلب على واتساب</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%20%D8%B4%D8%A8%D8%B1%D8%A7%20%D9%85%D8%B5%D8%B1%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" style="flex:1">الموقع على الخريطة</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  المطعم السوري — مأكولات شامية · شبرا مصر<br>
+  المنيو والأسعار المعروضة تجريبية للعرض، وبتتظبط على منيو المطعم الحقيقي.<br>
+  الموقع من تصميم <a href="https://wa.me/201144912455">PABLOX</a>
+</footer>
+
+<div class="cartbar" id="cartbar"><div class="in" onclick="openSheet()">
+  <b id="cbar-count">0 أصناف</b><span id="cbar-total">0 ج.م</span>
+</div></div>
+
+<div class="sheet" id="sheet">
+  <div class="bg" onclick="closeSheet()"></div>
+  <div class="box">
+    <h4>أوردرك</h4>
+    <div class="sub">راجع طلبك وابعته على واتساب المطعم في ثانية</div>
+    <div id="cart-lines"></div>
+    <div class="total"><span>الإجمالي</span><span id="cart-total">0 ج.م</span></div>
+    <div class="fields">
+      <input id="f-name" placeholder="اسمك" autocomplete="name">
+      <input id="f-addr" placeholder="العنوان بالتفصيل" autocomplete="street-address">
+      <textarea id="f-note" placeholder="ملاحظات (اختياري): مثلاً من غير شطة"></textarea>
+    </div>
+    <button class="btn" onclick="sendOrder()">ابعت الأوردر على واتساب</button>
+    <div class="hint">الطلب بيوصل للمطعم على واتساب مباشرة، من غير أي عمولة.</div>
+  </div>
+</div>
+
+<script>
+const PHONE = "201013777775";
+const NAME = "المطعم السوري";
+const ITEMS = [{"id": "s1i1", "n": "شاورما لحمة", "d": "", "p": 75}, {"id": "s1i2", "n": "شاورما فراخ", "d": "", "p": 60}, {"id": "s1i3", "n": "فلافل", "d": "", "p": 20}, {"id": "s1i4", "n": "سجق", "d": "", "p": 55}, {"id": "s2i1", "n": "صحن شاورما", "d": "شاورما مع عيش ومخلل وطحينة", "p": 210}, {"id": "s2i2", "n": "مشكل شامي", "d": "شاورما وكبة ومقبلات", "p": 260}, {"id": "s2i3", "n": "فتة لحمة", "d": "لحمة مسلوقة على خبز محمص ولبن", "p": 190}, {"id": "s2i4", "n": "كبة مقلية", "d": "٤ قطع", "p": 90}, {"id": "s3i1", "n": "حمص بالطحينة", "d": "", "p": 40}, {"id": "s3i2", "n": "متبل", "d": "", "p": 40}, {"id": "s3i3", "n": "تبولة", "d": "", "p": 35}, {"id": "s3i4", "n": "فتوش", "d": "", "p": 40}, {"id": "s3i5", "n": "مخلل", "d": "", "p": 15}, {"id": "s4i1", "n": "كنافة نابلسية", "d": "", "p": 60}, {"id": "s4i2", "n": "بقلاوة", "d": "", "p": 70}];
+const cart = {};
+function money(n){return n.toLocaleString('en-US') + ' ج.م'}
+function find(id){return ITEMS.find(i => i.id === id)}
+function add(id){
+  cart[id] = (cart[id] || 0) + 1;
+  render();
+}
+function dec(id){
+  if(!cart[id]) return;
+  cart[id]--; if(cart[id] <= 0) delete cart[id];
+  render();
+}
+function render(){
+  let count = 0, total = 0;
+  for(const id in cart){const it = find(id); count += cart[id]; total += it.p * cart[id];}
+  const bar = document.getElementById('cartbar');
+  bar.classList.toggle('on', count > 0);
+  document.getElementById('cbar-count').textContent = count + (count === 1 ? ' صنف' : ' أصناف');
+  document.getElementById('cbar-total').textContent = money(total);
+  document.getElementById('cart-total').textContent = money(total);
+  let html = '';
+  for(const id in cart){
+    const it = find(id);
+    html += '<div class="line"><div><div>' + it.n + '</div><div class="q">' + money(it.p) + ' × ' + cart[id] + '</div></div>' +
+            '<div class="qty"><button onclick="dec(\'' + id + '\')">−</button><span>' + cart[id] + '</span><button onclick="add(\'' + id + '\')">+</button></div></div>';
+  }
+  document.getElementById('cart-lines').innerHTML = html || '<div class="sub">لسه مضفتش حاجة. اقفل النافذة واختار من المنيو.</div>';
+  document.querySelectorAll('[data-item]').forEach(el => {
+    const id = el.getAttribute('data-item');
+    el.innerHTML = cart[id]
+      ? '<div class="qty"><button onclick="dec(\'' + id + '\')">−</button><span>' + cart[id] + '</span><button onclick="add(\'' + id + '\')">+</button></div>'
+      : '+';
+    el.classList.toggle('on', !!cart[id]);
+  });
+}
+function openSheet(){ document.getElementById('sheet').classList.add('on'); render(); }
+function closeSheet(){ document.getElementById('sheet').classList.remove('on'); }
+function sendOrder(){
+  let count = 0, total = 0, lines = [];
+  for(const id in cart){const it = find(id); count += cart[id]; total += it.p * cart[id];
+    lines.push('• ' + it.n + ' × ' + cart[id] + ' = ' + money(it.p * cart[id]));}
+  if(!count){ alert('اختار حاجة من المنيو الأول'); return; }
+  const name = document.getElementById('f-name').value.trim();
+  const addr = document.getElementById('f-addr').value.trim();
+  const note = document.getElementById('f-note').value.trim();
+  let msg = 'السلام عليكم، عايز أطلب من ' + NAME + ':\n' + lines.join('\n') + '\n\nالإجمالي: ' + money(total);
+  if(name) msg += '\nالاسم: ' + name;
+  if(addr) msg += '\nالعنوان: ' + addr;
+  if(note) msg += '\nملاحظات: ' + note;
+  window.location.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+}
+document.querySelectorAll('.chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+    const t = document.getElementById(c.dataset.target);
+    if(t) window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth'});
+  });
+});
+render();
+</script>
+</body>
+</html>
