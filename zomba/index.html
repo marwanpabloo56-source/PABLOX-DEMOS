@@ -24,6 +24,14 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:100%;max-width:980px;margin:0 auto;padding:0 16px}
 
+/* demo notice */
+.demo-banner{background:linear-gradient(90deg,#f2c14e,#ffd98a);color:#241a0c;font-size:12.5px;line-height:1.7;
+  padding:10px 16px;text-align:center;font-weight:600;border-bottom:1px solid rgba(0,0,0,.15)}
+.demo-banner b{font-weight:900}
+.demo-confirm{display:none;background:#2a2118;border:1px solid var(--accent);border-radius:14px;padding:14px;
+  margin:10px 0 14px;font-size:13.5px;line-height:1.8;color:var(--ink)}
+.demo-confirm b{color:var(--accent)}
+
 /* top bar */
 .top{position:sticky;top:0;z-index:40;background:rgba(20,16,12,.82);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line)}
@@ -132,12 +140,16 @@ footer a{color:var(--accent);font-weight:700}
 </head>
 <body>
 
+<div class="demo-banner" role="note">
+  <b>نسخة تجريبية من PABLOX</b> — دي مش الموقع الرسمي لـزومبا فرايد تشيكن وبرجر. المنيو والأسعار أمثلة للعرض، ومفيش أي أوردر بيتبعت لأي حد.
+</div>
+
 <div class="top">
   <div class="wrap top-in">
     <div class="mono">ز</div>
     <div><h1>زومبا فرايد تشيكن وبرجر</h1><small>فرايد تشيكن وبرجر · حدائق القبة</small></div>
     <div class="sp"></div>
-    <a class="btn" style="padding:10px 14px;font-size:13.5px" href="tel:+201152161652">اتصل بينا</a>
+    <span class="pill" style="margin:0;font-size:11.5px">ديمو</span>
   </div>
 </div>
 
@@ -150,7 +162,7 @@ footer a{color:var(--accent);font-weight:700}
       <p>فرايد تشيكن وبرجر مقرمش</p>
       <div class="hero-cta">
         <a class="btn" href="#menu">شوف المنيو والأسعار</a>
-        <a class="btn ghost" href="https://wa.me/201152161652?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B2%D9%88%D9%85%D8%A8%D8%A7%20%D9%81%D8%B1%D8%A7%D9%8A%D8%AF%20%D8%AA%D8%B4%D9%8A%D9%83%D9%86%20%D9%88%D8%A8%D8%B1%D8%AC%D8%B1">اطلب على واتساب</a>
+        <button class="btn ghost" type="button" onclick="openSheet()">جرّب السلة</button>
       </div>
     </div>
   </div>
@@ -169,10 +181,10 @@ footer a{color:var(--accent);font-weight:700}
     <h4>عن زومبا فرايد تشيكن وبرجر</h4>
     <div class="row"><b>العنوان</b><span>حدائق القبة — اتصل بينا نوصفلك المكان</span></div>
     <div class="row"><b>المواعيد</b><span>اتصل أو ابعت واتساب وأكد على المواعيد</span></div>
-    <div class="row"><b>الطلب</b><span>واتساب أو تليفون على 01152161652</span></div>
+    <div class="row"><b>الطلب</b><span>في النسخة النهائية الأوردر بيوصل على واتساب المطعم مباشرة</span></div>
     <div class="row"><b>التوصيل</b><span>متاح داخل حدائق القبة والمناطق القريبة</span></div>
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-      <a class="btn" href="https://wa.me/201152161652?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B2%D9%88%D9%85%D8%A8%D8%A7%20%D9%81%D8%B1%D8%A7%D9%8A%D8%AF%20%D8%AA%D8%B4%D9%8A%D9%83%D9%86%20%D9%88%D8%A8%D8%B1%D8%AC%D8%B1" style="flex:1">اطلب على واتساب</a>
+      <button class="btn" type="button" onclick="openSheet()" style="flex:1">جرّب السلة (ديمو)</button>
       <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%D8%B2%D9%88%D9%85%D8%A8%D8%A7%20%D9%81%D8%B1%D8%A7%D9%8A%D8%AF%20%D8%AA%D8%B4%D9%8A%D9%83%D9%86%20%D9%88%D8%A8%D8%B1%D8%AC%D8%B1%20%D8%AD%D8%AF%D8%A7%D8%A6%D9%82%20%D8%A7%D9%84%D9%82%D8%A8%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" style="flex:1">الموقع على الخريطة</a>
     </div>
   </div>
@@ -200,13 +212,13 @@ footer a{color:var(--accent);font-weight:700}
       <input id="f-addr" placeholder="العنوان بالتفصيل" autocomplete="street-address">
       <textarea id="f-note" placeholder="ملاحظات (اختياري): مثلاً من غير شطة"></textarea>
     </div>
-    <button class="btn" onclick="sendOrder()">ابعت الأوردر على واتساب</button>
-    <div class="hint">الطلب بيوصل للمطعم على واتساب مباشرة، من غير أي عمولة.</div>
+    <div class="demo-confirm" id="demo-confirm"></div>
+    <button class="btn" onclick="sendOrder()">تأكيد الأوردر (ديمو)</button>
+    <div class="hint">دي نسخة تجريبية: مفيش أي أوردر بيتبعت، ولا رقم المطعم بيتفتح.</div>
   </div>
 </div>
 
 <script>
-const PHONE = "201152161652";
 const NAME = "زومبا فرايد تشيكن وبرجر";
 const ITEMS = [{"id": "s1i1", "n": "وجبة ٤ قطع", "d": "٤ قطع + بطاطس + مشروب", "p": 165}, {"id": "s1i2", "n": "وجبة ٨ قطع", "d": "", "p": 295}, {"id": "s1i3", "n": "وجبة ١٢ قطعة", "d": "", "p": 420}, {"id": "s1i4", "n": "وجبة ستربس", "d": "", "p": 150}, {"id": "s2i1", "n": "برجر فراخ", "d": "", "p": 110}, {"id": "s2i2", "n": "برجر لحمة", "d": "", "p": 130}, {"id": "s2i3", "n": "زنجر ساندويتش", "d": "", "p": 95}, {"id": "s2i4", "n": "دبل برجر", "d": "", "p": 165}, {"id": "s3i1", "n": "بطاطس", "d": "", "p": 30}, {"id": "s3i2", "n": "كول سلو", "d": "", "p": 25}, {"id": "s3i3", "n": "رانش", "d": "", "p": 12}, {"id": "s4i1", "n": "بيبسي", "d": "علبة", "p": 15}, {"id": "s4i2", "n": "مياه", "d": "", "p": 8}];
 const cart = {};
@@ -258,7 +270,10 @@ function sendOrder(){
   if(name) msg += '\nالاسم: ' + name;
   if(addr) msg += '\nالعنوان: ' + addr;
   if(note) msg += '\nملاحظات: ' + note;
-  window.location.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+  const panel = document.getElementById('demo-confirm');
+  panel.innerHTML = '<b>دي نسخة تجريبية من PABLOX</b><br>الأوردر ده اتحسب على الشاشة بس ومتبعتش ولا هيوصل لأي مطعم.<br>في الموقع النهائي الأوردر بيوصل على واتساب المطعم على طول.<br><span style="color:var(--muted);font-size:12.5px">ملخص طلبك: ' + count + ' صنف بإجمالي ' + money(total) + '</span>';
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 document.querySelectorAll('.chip').forEach(c => {
   c.addEventListener('click', () => {

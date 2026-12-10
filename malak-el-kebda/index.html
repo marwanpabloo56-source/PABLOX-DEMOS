@@ -24,6 +24,14 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:100%;max-width:980px;margin:0 auto;padding:0 16px}
 
+/* demo notice */
+.demo-banner{background:linear-gradient(90deg,#f2c14e,#ffd98a);color:#241a0c;font-size:12.5px;line-height:1.7;
+  padding:10px 16px;text-align:center;font-weight:600;border-bottom:1px solid rgba(0,0,0,.15)}
+.demo-banner b{font-weight:900}
+.demo-confirm{display:none;background:#2a2118;border:1px solid var(--accent);border-radius:14px;padding:14px;
+  margin:10px 0 14px;font-size:13.5px;line-height:1.8;color:var(--ink)}
+.demo-confirm b{color:var(--accent)}
+
 /* top bar */
 .top{position:sticky;top:0;z-index:40;background:rgba(20,16,12,.82);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line)}
@@ -132,12 +140,16 @@ footer a{color:var(--accent);font-weight:700}
 </head>
 <body>
 
+<div class="demo-banner" role="note">
+  <b>نسخة تجريبية من PABLOX</b> — دي مش الموقع الرسمي لـملك الكبدة. المنيو والأسعار أمثلة للعرض، ومفيش أي أوردر بيتبعت لأي حد.
+</div>
+
 <div class="top">
   <div class="wrap top-in">
     <div class="mono">م</div>
     <div><h1>ملك الكبدة</h1><small>كبدة ومخ · السيدة زينب</small></div>
     <div class="sp"></div>
-    <a class="btn" style="padding:10px 14px;font-size:13.5px" href="tel:+201121441741">اتصل بينا</a>
+    <span class="pill" style="margin:0;font-size:11.5px">ديمو</span>
   </div>
 </div>
 
@@ -150,7 +162,7 @@ footer a{color:var(--accent);font-weight:700}
       <p>ملك الكبدة، إسكندراني ومشوية</p>
       <div class="hero-cta">
         <a class="btn" href="#menu">شوف المنيو والأسعار</a>
-        <a class="btn ghost" href="https://wa.me/201121441741?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D9%84%D9%83%20%D8%A7%D9%84%D9%83%D8%A8%D8%AF%D8%A9">اطلب على واتساب</a>
+        <button class="btn ghost" type="button" onclick="openSheet()">جرّب السلة</button>
       </div>
     </div>
   </div>
@@ -169,10 +181,10 @@ footer a{color:var(--accent);font-weight:700}
     <h4>عن ملك الكبدة</h4>
     <div class="row"><b>العنوان</b><span>السيدة زينب — اتصل بينا نوصفلك المكان</span></div>
     <div class="row"><b>المواعيد</b><span>اتصل أو ابعت واتساب وأكد على المواعيد</span></div>
-    <div class="row"><b>الطلب</b><span>واتساب أو تليفون على 01121441741</span></div>
+    <div class="row"><b>الطلب</b><span>في النسخة النهائية الأوردر بيوصل على واتساب المطعم مباشرة</span></div>
     <div class="row"><b>التوصيل</b><span>متاح داخل السيدة زينب والمناطق القريبة</span></div>
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-      <a class="btn" href="https://wa.me/201121441741?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D9%84%D9%83%20%D8%A7%D9%84%D9%83%D8%A8%D8%AF%D8%A9" style="flex:1">اطلب على واتساب</a>
+      <button class="btn" type="button" onclick="openSheet()" style="flex:1">جرّب السلة (ديمو)</button>
       <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%84%D9%83%20%D8%A7%D9%84%D9%83%D8%A8%D8%AF%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%D8%A9%20%D8%B2%D9%8A%D9%86%D8%A8%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" style="flex:1">الموقع على الخريطة</a>
     </div>
   </div>
@@ -200,13 +212,13 @@ footer a{color:var(--accent);font-weight:700}
       <input id="f-addr" placeholder="العنوان بالتفصيل" autocomplete="street-address">
       <textarea id="f-note" placeholder="ملاحظات (اختياري): مثلاً من غير شطة"></textarea>
     </div>
-    <button class="btn" onclick="sendOrder()">ابعت الأوردر على واتساب</button>
-    <div class="hint">الطلب بيوصل للمطعم على واتساب مباشرة، من غير أي عمولة.</div>
+    <div class="demo-confirm" id="demo-confirm"></div>
+    <button class="btn" onclick="sendOrder()">تأكيد الأوردر (ديمو)</button>
+    <div class="hint">دي نسخة تجريبية: مفيش أي أوردر بيتبعت، ولا رقم المطعم بيتفتح.</div>
   </div>
 </div>
 
 <script>
-const PHONE = "201121441741";
 const NAME = "ملك الكبدة";
 const ITEMS = [{"id": "s1i1", "n": "كبدة إسكندراني", "d": "كبدة بالطماطم والفلفل الحار", "p": 45}, {"id": "s1i2", "n": "كبدة مشوية", "d": "كبدة على الفحم", "p": 50}, {"id": "s1i3", "n": "مخ", "d": "مخ بلدي مقلي", "p": 55}, {"id": "s1i4", "n": "سجق بلدي", "d": "سجق بالطماطم والفلفل", "p": 45}, {"id": "s1i5", "n": "كفتة", "d": "كفتة مشوية في ساندويتش", "p": 55}, {"id": "s1i6", "n": "حواوشي", "d": "لحمة مفرومة في العيش البلدي", "p": 40}, {"id": "s2i1", "n": "طبق كبدة", "d": "كبدة مع عيش وسلطة وطحينة", "p": 95}, {"id": "s2i2", "n": "طبق مخ", "d": "", "p": 115}, {"id": "s2i3", "n": "طبق مشكل كبدة ومخ", "d": "", "p": 140}, {"id": "s2i4", "n": "وجبة سجق", "d": "سجق مع رز أو بطاطس", "p": 90}, {"id": "s3i1", "n": "بطاطس محمرة", "d": "", "p": 25}, {"id": "s3i2", "n": "سلطة خضرا", "d": "", "p": 15}, {"id": "s3i3", "n": "طحينة", "d": "", "p": 15}, {"id": "s3i4", "n": "عيش بلدي", "d": "", "p": 5}, {"id": "s4i1", "n": "بيبسي", "d": "علبة", "p": 15}, {"id": "s4i2", "n": "مياه", "d": "", "p": 8}];
 const cart = {};
@@ -258,7 +270,10 @@ function sendOrder(){
   if(name) msg += '\nالاسم: ' + name;
   if(addr) msg += '\nالعنوان: ' + addr;
   if(note) msg += '\nملاحظات: ' + note;
-  window.location.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+  const panel = document.getElementById('demo-confirm');
+  panel.innerHTML = '<b>دي نسخة تجريبية من PABLOX</b><br>الأوردر ده اتحسب على الشاشة بس ومتبعتش ولا هيوصل لأي مطعم.<br>في الموقع النهائي الأوردر بيوصل على واتساب المطعم على طول.<br><span style="color:var(--muted);font-size:12.5px">ملخص طلبك: ' + count + ' صنف بإجمالي ' + money(total) + '</span>';
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 document.querySelectorAll('.chip').forEach(c => {
   c.addEventListener('click', () => {

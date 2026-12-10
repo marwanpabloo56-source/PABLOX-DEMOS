@@ -24,6 +24,14 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:100%;max-width:980px;margin:0 auto;padding:0 16px}
 
+/* demo notice */
+.demo-banner{background:linear-gradient(90deg,#f2c14e,#ffd98a);color:#241a0c;font-size:12.5px;line-height:1.7;
+  padding:10px 16px;text-align:center;font-weight:600;border-bottom:1px solid rgba(0,0,0,.15)}
+.demo-banner b{font-weight:900}
+.demo-confirm{display:none;background:#2a2118;border:1px solid var(--accent);border-radius:14px;padding:14px;
+  margin:10px 0 14px;font-size:13.5px;line-height:1.8;color:var(--ink)}
+.demo-confirm b{color:var(--accent)}
+
 /* top bar */
 .top{position:sticky;top:0;z-index:40;background:rgba(20,16,12,.82);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line)}
@@ -132,12 +140,16 @@ footer a{color:var(--accent);font-weight:700}
 </head>
 <body>
 
+<div class="demo-banner" role="note">
+  <b>نسخة تجريبية من PABLOX</b> — دي مش الموقع الرسمي لـأبو كريم الكبابجي. المنيو والأسعار أمثلة للعرض، ومفيش أي أوردر بيتبعت لأي حد.
+</div>
+
 <div class="top">
   <div class="wrap top-in">
     <div class="mono">أ</div>
     <div><h1>أبو كريم الكبابجي</h1><small>مشاوي وكبابجي · شبرا الخيمة</small></div>
     <div class="sp"></div>
-    <a class="btn" style="padding:10px 14px;font-size:13.5px" href="tel:+201001876897">اتصل بينا</a>
+    <span class="pill" style="margin:0;font-size:11.5px">ديمو</span>
   </div>
 </div>
 
@@ -150,7 +162,7 @@ footer a{color:var(--accent);font-weight:700}
       <p>كباب وكفتة على الفحم، مشوية على الطلب</p>
       <div class="hero-cta">
         <a class="btn" href="#menu">شوف المنيو والأسعار</a>
-        <a class="btn ghost" href="https://wa.me/201001876897?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A3%D8%A8%D9%88%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%A8%D8%AC%D9%8A">اطلب على واتساب</a>
+        <button class="btn ghost" type="button" onclick="openSheet()">جرّب السلة</button>
       </div>
     </div>
   </div>
@@ -169,10 +181,10 @@ footer a{color:var(--accent);font-weight:700}
     <h4>عن أبو كريم الكبابجي</h4>
     <div class="row"><b>العنوان</b><span>شبرا الخيمة — اتصل بينا نوصفلك المكان</span></div>
     <div class="row"><b>المواعيد</b><span>اتصل أو ابعت واتساب وأكد على المواعيد</span></div>
-    <div class="row"><b>الطلب</b><span>واتساب أو تليفون على 01001876897</span></div>
+    <div class="row"><b>الطلب</b><span>في النسخة النهائية الأوردر بيوصل على واتساب المطعم مباشرة</span></div>
     <div class="row"><b>التوصيل</b><span>متاح داخل شبرا الخيمة والمناطق القريبة</span></div>
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-      <a class="btn" href="https://wa.me/201001876897?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A3%D8%A8%D9%88%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%A8%D8%AC%D9%8A" style="flex:1">اطلب على واتساب</a>
+      <button class="btn" type="button" onclick="openSheet()" style="flex:1">جرّب السلة (ديمو)</button>
       <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D8%A8%D9%88%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%A8%D8%AC%D9%8A%20%D8%B4%D8%A8%D8%B1%D8%A7%20%D8%A7%D9%84%D8%AE%D9%8A%D9%85%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" style="flex:1">الموقع على الخريطة</a>
     </div>
   </div>
@@ -200,13 +212,13 @@ footer a{color:var(--accent);font-weight:700}
       <input id="f-addr" placeholder="العنوان بالتفصيل" autocomplete="street-address">
       <textarea id="f-note" placeholder="ملاحظات (اختياري): مثلاً من غير شطة"></textarea>
     </div>
-    <button class="btn" onclick="sendOrder()">ابعت الأوردر على واتساب</button>
-    <div class="hint">الطلب بيوصل للمطعم على واتساب مباشرة، من غير أي عمولة.</div>
+    <div class="demo-confirm" id="demo-confirm"></div>
+    <button class="btn" onclick="sendOrder()">تأكيد الأوردر (ديمو)</button>
+    <div class="hint">دي نسخة تجريبية: مفيش أي أوردر بيتبعت، ولا رقم المطعم بيتفتح.</div>
   </div>
 </div>
 
 <script>
-const PHONE = "201001876897";
 const NAME = "أبو كريم الكبابجي";
 const ITEMS = [{"id": "s1i1", "n": "كفتة بلدي", "d": "لحمة مفرومة طازة ومتبلة على الفحم", "p": 480}, {"id": "s1i2", "n": "كباب بلدي", "d": "كباب لحمة بلدي بالدهن", "p": 560}, {"id": "s1i3", "n": "ريش ضاني", "d": "ريش صغيرة طرية", "p": 640}, {"id": "s1i4", "n": "شيش طاووق", "d": "صدور فراخ متبلة على السيخ", "p": 430}, {"id": "s1i5", "n": "حمام محشي", "d": "حمام بلدي محشي رز", "p": 190}, {"id": "s2i1", "n": "طبق مشكل مشاوي", "d": "كفتة وكباب وشيش مع رز وسلطة", "p": 230}, {"id": "s2i2", "n": "كفتة بالطبق", "d": "كفتة مشوية مع رز وسلطة", "p": 165}, {"id": "s2i3", "n": "كباب بالطبق", "d": "كباب مشوي مع رز وسلطة", "p": 180}, {"id": "s2i4", "n": "نص فرخة مشوية", "d": "فرخة بلدي مشوية على الفحم", "p": 210}, {"id": "s3i1", "n": "طحينة", "d": "طحينة بلدي بالليمون", "p": 20}, {"id": "s3i2", "n": "سلطة بلدي", "d": "خيار وطماطم وبصل", "p": 20}, {"id": "s3i3", "n": "محشي مشكل", "d": "ورق عنب وكوسة", "p": 45}, {"id": "s3i4", "n": "بطاطس محمرة", "d": "", "p": 30}, {"id": "s3i5", "n": "عيش بلدي", "d": "رغيف", "p": 5}, {"id": "s4i1", "n": "بيبسي", "d": "علبة", "p": 15}, {"id": "s4i2", "n": "مياه", "d": "", "p": 8}];
 const cart = {};
@@ -258,7 +270,10 @@ function sendOrder(){
   if(name) msg += '\nالاسم: ' + name;
   if(addr) msg += '\nالعنوان: ' + addr;
   if(note) msg += '\nملاحظات: ' + note;
-  window.location.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+  const panel = document.getElementById('demo-confirm');
+  panel.innerHTML = '<b>دي نسخة تجريبية من PABLOX</b><br>الأوردر ده اتحسب على الشاشة بس ومتبعتش ولا هيوصل لأي مطعم.<br>في الموقع النهائي الأوردر بيوصل على واتساب المطعم على طول.<br><span style="color:var(--muted);font-size:12.5px">ملخص طلبك: ' + count + ' صنف بإجمالي ' + money(total) + '</span>';
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 document.querySelectorAll('.chip').forEach(c => {
   c.addEventListener('click', () => {
