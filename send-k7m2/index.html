@@ -11,13 +11,13 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
-.wrap{max-width:640px;margin:0 auto;padding:0 14px 40px}
-header{position:sticky;top:0;z-index:20;background:rgba(20,16,12,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 108px}
+header{background:rgba(20,16,12,.95);border-bottom:1px solid var(--line)}
 .hin{max-width:640px;margin:0 auto;padding:12px 14px 10px}
 h1{font-size:17px;margin:0 0 6px;font-weight:900}
 .counts{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.count{font-size:14px;color:var(--muted);font-weight:700}
-.count b{color:var(--accent2);font-size:16px}
+.count{font-size:15px;color:var(--muted);font-weight:700}
+.count b{color:var(--accent2);font-size:18px}
 .count.k b{color:#e8927c}
 .bar{height:6px;border-radius:99px;background:var(--bg2);margin-top:8px;overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
@@ -42,6 +42,8 @@ h1{font-size:17px;margin:0 0 6px;font-weight:900}
 .card.skipped .send{display:none}
 .card.skipped .done{display:none}
 .card.skipped .skip{border-color:rgba(201,86,63,.5);color:#e8927c}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(20,16,12,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bin{max-width:640px;margin:0 auto;padding:11px 14px 12px}
 footer{margin-top:26px;text-align:center;color:#7d7166;font-size:12px;line-height:1.9}
 footer button{background:none;border:0;color:#7d7166;text-decoration:underline;font-family:inherit;font-size:12px;padding:6px}
 </style>
@@ -49,11 +51,6 @@ footer button{background:none;border:0;color:#7d7166;text-decoration:underline;f
 <body>
 <header><div class="hin">
   <h1>ابعت الديمو للمطاعم</h1>
-  <div class="counts">
-    <div class="count">اتبعت <b id="n">0</b> من ٣٠</div>
-    <div class="count k">مش على واتس <b id="k">0</b></div>
-  </div>
-  <div class="bar"><i id="bar"></i></div>
 </div></header>
 <div class="wrap">
 <article class="card" data-slug="abu-karim-kababgy">
@@ -422,6 +419,13 @@ footer button{background:none;border:0;color:#7d7166;text-decoration:underline;f
   <button type="button" id="reset">تصفير العدّاد</button>
 </footer>
 </div>
+<div class="bottombar"><div class="bin">
+  <div class="counts">
+    <div class="count">اتبعت <b id="n">0</b> من ٣٠</div>
+    <div class="count k">مش على واتس <b id="k">0</b></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</div></div>
 <script>
 (function(){
   var KEY = 'pablox_send_state_v1';
